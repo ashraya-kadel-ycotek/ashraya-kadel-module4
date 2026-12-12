@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Retail Agent local data
+.session.json
+.context.json
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+
+# IDE
+.vscode/
+.idea/
+
+.home/

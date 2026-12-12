@@ -1,0 +1,26 @@
+
+services:
+  # The repo is mounted over /app, so code changes trigger reloads.
+  app:
+    build: .
+    command: ["uvicorn", "app.server:app", "--host", "0.0.0.0", "--port", "8501",
+              "--reload", "--reload-dir", "agent", "--reload-dir", "app", "--timeout-graceful-shutdown", "1"]
+
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+
+    ports:
+      - "${APP_PORT:-8501}:8501"
+
+    volumes:
+      - .:/app
+
+    env_file:
+      - path: .env
+        required: false
+
+    environment:
+      LIVE_RELOAD: "1"
+      HOME: /app/.home
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
