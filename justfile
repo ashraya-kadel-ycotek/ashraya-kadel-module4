@@ -17,9 +17,6 @@ stop:
 check day="1":
     docker compose exec app python -m checks.run --day {{day}}
 
-# Add loyalty customers to the database in WAREHOUSE_ADMIN_URL
-customers:
-    docker compose run --rm -e WAREHOUSE_ADMIN_URL app python db/add_customers.py
 
 # Make a local environment, so your editor knows the packages
 install:
